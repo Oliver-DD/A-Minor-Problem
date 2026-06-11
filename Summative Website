@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Minor Problem - Game Design Concept</title>
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #b71c1c;
+            --secondary-color: #1a1a1a;
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --accent-color: #00e676;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .logo-area h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .logo-area p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid #333;
+        }
+
+        nav a {
+            color: var(--text-color);
+            padding: 15px 20px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.3s, background-color 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            background-color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: var(--surface-color);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        /* Controls Grid */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-card {
+            background-color: #252525;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-key {
+            background-color: #444;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+            box-shadow: 0 2px 0 #222;
+        }
+
+        /* Interactive Resolution Cards */
+        .resolution-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resolution-card {
+            background-color: #252525;
+            padding: 25px;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .resolution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(183, 28, 28, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .resolution-card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .resolution-details {
+            display: none;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--secondary-color);
+            color: var(--text-muted);
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header { padding: 60px 15px; }
+            .logo-area h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; align-items: center; }
+            nav a { width: 100%; text-align: center; padding: 12px; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>A Minor Problem</h1>
+            <p>Role of a Student in an RPG Game [cite: 2, 5]</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#lore">Lore</a>
+        <a href="#genre">Genre & Inspiration</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#mechanics">Mechanics & Goal</a>
+        <a href="#resolutions">Resolutions</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="lore">
+            <h2>The Lore</h2>
+            <ul>
+                <li>The old principal dies, and Jerry Esteem becomes the new principal. [cite: 7]</li>
+                <li>Fin/Fionna discovers that Jerry murdered the old principal. [cite: 8]</li>
+                <li>Jerry burns down the school and escapes. [cite: 9]</li>
+                <li>Everyone thinks Jerry is dead, but Fin/Fionna knows the truth. [cite: 10]</li>
+                <li>Fionna sneaks onto Jerry's private jet to steal his diary and expose him to the police. [cite: 11]</li>
+            </ul>
+        </section>
+
+        <section id="genre">
+            <h2>Genre & Inspiration</h2>
+            <p>Our game is heavily inspired by atmospheric, narrative-driven RPG masterpieces like <strong>Elden Ring</strong> and <strong>Cyberpunk 2077</strong>. [cite: 13, 14]</p>
+            <p>These benchmark titles effectively use an immersive storyline to organically lead directly into fluid gameplay mechanics. [cite: 14, 15] This narrative layout serves as the perfect framework for thoroughly demonstrating a student's tense high-stakes situation. [cite: 16, 17]</p>
+        </section>
+
+        <section id="gameplay">
+            <h2>Gameplay Controls</h2>
+            <p>Navigate the environments, converse with NPCs to uncover rich lore, and execute special moves using the layout below: [cite: 26]</p>
+            
+            <div class="controls-grid">
+                <div class="control-card"><span>Move Character</span> <span class="control-key">W,A,S,D</span></div>
+                <div class="control-card"><span>Camera / Look Direction</span> <span class="control-key">Mouse</span></div>
+                <div class="control-card"><span>Jump</span> <span class="control-key">Space Bar</span></div>
+                <div class="control-card"><span>Dash</span> <span class="control-key">Q</span></div>
+                <div class="control-card"><span>Crouch</span> <span class="control-key">Shift</span></div>
+                <div class="control-card"><span>Special Skills / Abilities</span> <span class="control-key">Z, X, C, V</span></div>
+            </div>
+        </section>
+
+        <section id="mechanics">
+            <h2>Mechanics & Core Goal</h2>
+            <p><strong>Wander & Gather:</strong> Explore the map gathering critical resources and unlocking hidden plot lines. [cite: 28] Collected resources can be directly converted into standard character stats—ranging from Intelligence to Endurance—enabling players to fine-tune and optimize their build to suit their preferred playstyle. [cite: 28]</p>
+            <p><strong>Dynamic Storylines:</strong> Depending entirely on your in-game performance and conversational dialogue choices, the narrative adapts and shifts, crafting a deeper, highly immersive roleplay experience. [cite: 29]</p>
+            <p><strong>The Objective:</strong> Sneak close, attempt to steal the incriminating diary directly from the person closest to Esteem, and transfer it over to mainstream News publishers to systematically collapse his empire from the inside out. [cite: 46] The ascent to the top is perilous, designing practical opportunities for players to learn calculated risk-taking, patience, and meticulous observation. [cite: 47]</p>
+        </section>
+
+        <section id="resolutions">
+            <h2>Multiple Resolutions</h2>
+            <p>Your actions shape the ultimate finale. Click on a potential outcome path to view your objective target:</p>
+            
+            <div class="resolution-container">
+                <div class="resolution-card" onclick="toggleResolution(this)">
+                    <h3>Expose the Truth</h3>
+                    <div class="resolution-details">Mission Complete, Report Him [cite: 55]</div>
+                </div>
+                <div class="resolution-card" onclick="toggleResolution(this)">
+                    <h3>The Strategic Alliance</h3>
+                    <div class="resolution-details">Join With Esteem on the Island [cite: 56, 58]</div>
+                </div>
+                <div class="resolution-card" onclick="toggleResolution(this)">
+                    <h3>Cycle of Corruption</h3>
+                    <div class="resolution-details">Murder and Become the Next Esteem [cite: 57, 59]</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>A Minor Problem - School Design Presentation Portfolio [cite: 2, 5]</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Thank you for listening! [cite: 60]</p>
+    </footer>
+
+    <script>
+        function toggleResolution(card) {
+            // Find the detail element inside the clicked card
+            const details = card.querySelector('.resolution-details');
+            
+            // Check if it is currently visible
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+                card.style.backgroundColor = '#252525';
+            } else {
+                details.style.display = 'block';
+                card.style.backgroundColor = '#2a1212';
+            }
+        }
+    </script>
+</body>
+</html>
